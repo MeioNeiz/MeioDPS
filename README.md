@@ -3,8 +3,8 @@
 Which rank gives the most damage for your mana? Every spell tooltip shows its damage, DPS
 and what it really hit for in your fights.
 
-For WoW Forever. Does one job: what your spells are worth, on their tooltips. Replaces Dynamic
-Tooltips: turn it off, or tooltips show both.
+For WoW Forever. Does one job: what your spells are worth, on their tooltips. An alternative to
+Dynamic Tooltips: use one of the two.
 
 ![Shadow Bolt and Sinister Strike tooltips: before, only the game's text; with Meio DPS,
 damage, DPS, damage per mana or energy, expected damage, the measured damage per cast and
