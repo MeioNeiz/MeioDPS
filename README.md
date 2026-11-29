@@ -3,7 +3,8 @@
 Which rank gives the most damage for your mana? Every spell tooltip shows its damage, DPS
 and what it really hit for in your fights.
 
-For WoW Forever.
+For WoW Forever. Does one job: what your spells are worth, on their tooltips. Replaces Dynamic
+Tooltips: turn it off, or tooltips show both.
 
 ![Shadow Bolt and Sinister Strike tooltips: before, only the game's text; with Meio DPS,
 damage, DPS, damage per mana or energy, expected damage, the measured damage per cast and
@@ -36,7 +37,7 @@ bags the tooltip updates as you press Shift; elsewhere, hover again with Shift h
 ![Shadow Bolt with Shift held: how its damage is worked out, then every rank you know per
 mana and per cast second, Rank 3 in green as the best per mana](docs/ranks.png)
 
-Settings: Esc > Options > AddOns > MeioDPS, or `/meiodps`.
+Settings: Esc > Options > AddOns > MeioDPS, or `/meiodps`. New extras start off.
 
 - `/meiodps casts`: everything measured so far
 - `/meiodps forget`: clear the measured damage
