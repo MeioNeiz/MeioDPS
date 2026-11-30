@@ -27,6 +27,8 @@ really did.
 - Action buttons, off by default: each damage spell's damage per cast on its button (or
   measured, or DPS), on Blizzard's bars, Bartender4, ElvUI and Dominos. Turn on with
   `/meiodps buttons on` or Settings > Action buttons
+- Every client language: on non-English clients the numbers come from the game's spell
+  data, and your talents still count
 
 ![A hunter's Auto Shot tooltip with damage per shot, DPS, expected and measured, beside a
 bow's tooltip with its DPS with your attack power](docs/hunter.png)
@@ -47,7 +49,6 @@ Settings: Esc > Options > AddOns > MeioDPS, or `/meiodps`. New extras start off.
 
 ## Coming soon
 
-- Works on non-English game clients
 - A table of every damage spell you know, side by side: damage, per cast second, per mana
   and measured; click a column to sort (`/meiodps spells`)
 

@@ -1,5 +1,11 @@
 # Meio DPS
 
+## 1.4.0
+
+- Works on every client language: on non-English clients the damage comes from the game's
+  own spell data, matched to the tooltip's numbers so your talents still count. Life Tap's
+  lines read any language too
+
 ## 1.3.1
 
 - Fixed: profession recipes (trainer, profession window) showed a "GCD none" line. The GCD

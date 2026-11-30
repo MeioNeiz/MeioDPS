@@ -4,7 +4,7 @@
 ## Category: Meio
 ## IconTexture: Interface\Icons\Spell_Shadow_ShadowBolt
 ## AddonCompartmentFunc: MeioDPS_OnAddonCompartmentClick
-## Version: 1.3.1
+## Version: 1.4.0
 ## Author: MeioNeiz
 ## X-Website: https://github.com/MeioNeiz/MeioDPS
 ## X-License: MIT
@@ -14,6 +14,7 @@
 ## SavedVariablesPerCharacter: MeioDPSCharDB
 
 Data.lua
+FromBase.lua
 Parse.lua
 Weapon.lua
 MeioDPS.lua

@@ -167,11 +167,13 @@ function ns.ParseDescription(text)
     return r
 end
 
--- Life Tap: "Converts 140 Health into 140 Mana": health, mana; nil when unreadable
+-- Life Tap: "Converts 140 Health into 140 Mana": health, mana; nil when unreadable. Every
+-- language names health before mana, so other clients take the first two numbers.
 function ns.ParseLifeTap(text)
     if type(text) ~= "string" then return nil end
     local t = text:lower():gsub("(%d),(%d)", "%1%2")
     local health, mana = t:match("converts (%d+) health into (%d+) mana")
+    if not health then health, mana = unpack(ns.Numbers(text)) end
     health, mana = tonumber(health), tonumber(mana)
     if health and mana and health > 0 then return health, mana end
 end

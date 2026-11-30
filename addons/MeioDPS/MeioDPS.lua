@@ -127,15 +127,33 @@ local function WeaponParse(w)
         hit = h }
 end
 
+-- Descriptions are read in English; other clients work from the client's spell data
+local ENGLISH = (GetLocale and GetLocale() or "enUS"):sub(1, 2) == "en"
+
+local function BaseParse(id)
+    local data = ns.SPELLS[id]
+    if not (data and data.b) then return nil end
+    local sp = 0
+    if not data.pet and data.b.s > 1 and GetSpellBonusDamage then
+        sp = Num(GetSpellBonusDamage(data.b.s)) or 0
+    end
+    return ns.FromBase(data, Num(UnitLevel("player")) or 1, sp, Description(id))
+end
+
 -- Everything one tooltip needs, or nil when the spell does no damage we can read
 local function Analyze(id)
     local w = ns.WEAPON[id]
     local p
     if w then
         p = WeaponParse(w)
-        if p then p.aoe = ns.IsArea((Description(id) or ""):lower()) end
+        if p and ENGLISH then
+            p.aoe = ns.IsArea((Description(id) or ""):lower())
+        elseif p then
+            p.aoe = w.aoe or false
+        end
     else
         p = ns.ParseDescription(Description(id))
+        if not p and not ENGLISH then p = BaseParse(id) end
     end
     if not p then return nil end
     local data = ns.SPELLS[id] or w or {}
