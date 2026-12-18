@@ -17,6 +17,7 @@ tooltip and your character sheet. After a few fights, the measured line shows wh
 really did.
 
 - Spells: damage, DPS per second of casting, DoT rate, damage per mana
+- Turn on Casts left in Settings to see how many casts your current and full mana buy
 - Weapon attacks (Sinister Strike, Mortal Strike, Aimed Shot...): your weapon plus attack
   power
 - Attack, Auto Shot and wand Shoot: damage per swing or shot, and DPS

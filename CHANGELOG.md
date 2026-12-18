@@ -1,5 +1,10 @@
 # Meio DPS
 
+## 1.5.0
+
+- Optional Casts left line on mana spells shows how many casts you can afford now
+  and at full mana. Turn it on in Settings.
+
 ## 1.4.0
 
 - Works on every client language: on non-English clients the damage comes from the game's

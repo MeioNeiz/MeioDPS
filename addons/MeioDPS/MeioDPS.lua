@@ -32,7 +32,7 @@ local BAD = { 1, 0.5, 0.5 }
 local DEFAULTS = {
     enabled = true, mana = true, heal = true, shards = true, lifetap = true, ranks = true,
     expected = true, measured = true, auto = true, weapon = true, gcd = true,
-    buttons = false, buttonShow = "expected",
+    buttons = false, buttonShow = "expected", castsleft = false,
 }
 local db, charDB
 
@@ -379,9 +379,25 @@ local function PetSpellPower()
     return Num(GetPetSpellBonusDamage())
 end
 
+-- Mana only: rage and energy come back within seconds, so a count says nothing
+local function AddCastsLeftLine(tt, a)
+    if not (db.castsleft and a.mana and a.mana > 0 and not a.data.pet) then return end
+    local power = Enum.PowerType and Enum.PowerType.Mana or 0
+    local now, max = Num(UnitPower("player", power)), Num(UnitPowerMax("player", power))
+    if not (now and max and max > 0) then return end
+    local left, full = math.floor(now / a.mana), math.floor(max / a.mana)
+    if left >= full then return Line(tt, "Casts left", ("%d  (full mana)"):format(full)) end
+    Line(tt, "Casts left", ("%d  (%d from full)"):format(left, full),
+        left == 0 and BAD or VALUE)
+end
+
 local function AddCostLine(tt, a, damage)
-    if not (db.mana and a.cost and not a.data.pet) then return end
-    Line(tt, "Per " .. a.power, ("%.2f  (%d %s)"):format(damage / a.cost, a.cost, a.power))
+    if a.data.pet then return end
+    if db.mana and a.cost then
+        Line(tt, "Per " .. a.power, ("%.2f  (%d %s)"):format(damage / a.cost, a.cost,
+            a.power))
+    end
+    AddCastsLeftLine(tt, a)
 end
 
 -- Shift on a weapon ability: how the hit adds up
@@ -942,6 +958,8 @@ ns.TOGGLES = {
     { key = "measured", what = "measured damage per cast (damage meter)",
         label = "Measured damage" },
     { key = "gcd", what = "global cooldown on spell tooltips", label = "GCD" },
+    { key = "castsleft", what = "how many casts your mana pays for, now and from full",
+        label = "Casts left" },
     { key = "auto", what = "damage and DPS on Attack, Auto Shot and Shoot",
         label = "Auto attacks" },
     { key = "weapon", what = "DPS with your attack power on weapon tooltips",

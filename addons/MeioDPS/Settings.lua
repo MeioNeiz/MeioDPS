@@ -21,13 +21,15 @@ local TIPS = {
         .. "Melee: per second your auto attack was on.",
     gcd = "GCD line on every spell and ability: the global cooldown it starts, or none for "
         .. "one you can use straight after another (good for macros).",
+    castsleft = "Casts left line on spells that cost mana: how many times you can cast it "
+        .. "with the mana you have now, and from full (red at none).",
     auto = "Damage and DPS per swing or shot on Attack, Auto Shot and Shoot (wand), from "
         .. "your character sheet.",
     weapon = "Weapon tooltips: the weapon's DPS with your attack power and buffs added, "
         .. "to compare weapons.",
 }
 
-local OFF = { debug = true, buttons = true }
+local OFF = { debug = true, buttons = true, castsleft = true }
 
 local function Checkbox(key, name, tip)
     local setting = Settings.RegisterAddOnSetting(category, "MEIODPS_" .. key:upper(), key,
