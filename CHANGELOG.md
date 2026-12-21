@@ -1,5 +1,9 @@
 # Meio DPS
 
+## 1.5.1
+
+- Fixed: the optional Casts left line said "full mana" when you were a little short of it
+
 ## 1.5.0
 
 - Optional Casts left line on mana spells shows how many casts you can afford now

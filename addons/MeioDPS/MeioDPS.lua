@@ -386,7 +386,7 @@ local function AddCastsLeftLine(tt, a)
     local now, max = Num(UnitPower("player", power)), Num(UnitPowerMax("player", power))
     if not (now and max and max > 0) then return end
     local left, full = math.floor(now / a.mana), math.floor(max / a.mana)
-    if left >= full then return Line(tt, "Casts left", ("%d  (full mana)"):format(full)) end
+    if now == max then return Line(tt, "Casts left", ("%d  (full mana)"):format(full)) end
     Line(tt, "Casts left", ("%d  (%d from full)"):format(left, full),
         left == 0 and BAD or VALUE)
 end
