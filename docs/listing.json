@@ -1,6 +1,6 @@
 {
   "title": "Meio DPS",
-  "summary": "Shows damage, DPS and best rank per mana on spell tooltips, and what each really hit.",
+  "summary": "Shows spell damage, DPS and best rank per mana on each tooltip, and what it really hit for.",
   "cfCategory": "Tooltip",
   "cfExtra": [
     "Combat"
